@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Registro{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Editar parada #{{ parada.id }}</h2>
+
+    <form method="post">
+        <label for="inicio">Início</label>
+        <input type="text" name="inicio" id="inicio" value="{{ parada.inicio }}" required>
+
+        <label for="fim">Fim</label>
+        <input type="text" name="fim" id="fim" value="{{ parada.fim or '' }}">
+
+        <label for="motivo">Motivo</label>
+        <select name="motivo" id="motivo">
+            <option value="">Selecione</option>
+            {% for motivo in motivos %}
+                <option value="{{ motivo }}" {% if parada.motivo == motivo %}selected{% endif %}>
+                    {{ motivo }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="observacao">Observação</label>
+        <textarea name="observacao" id="observacao" rows="5">{{ parada.observacao or '' }}</textarea>
+
+        <button type="submit">Salvar alterações</button>
+        <a class="botao-link" href="{{ url_for('editar') }}">Voltar</a>
+    </form>
+</div>
+{% endblock %}

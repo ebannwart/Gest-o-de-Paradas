@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Login Administração{% endblock %}
+
+{% block content %}
+<div class="card card-login-admin">
+    <h2>Administração</h2>
+    <p>Informe a senha para acessar a área administrativa.</p>
+
+    {% if mensagem %}
+        <div class="mensagem mensagem-erro">{{ mensagem }}</div>
+    {% endif %}
+
+    <form method="post">
+        <label for="senha">Senha</label>
+        <input type="password" name="senha" id="senha" required>
+
+        <button type="submit">Entrar</button>
+    </form>
+</div>
+{% endblock %}

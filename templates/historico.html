@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Histórico{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <div class="topo-card">
+
+        <div>
+            <h2>Histórico de Paradas</h2>
+            <p class="subtexto">
+                Consulta e exportação de registros de parada de linha
+            </p>
+        </div>
+
+        <div class="contador-registros">
+            Total de registros: <strong>{{ total_registros }}</strong>
+        </div>
+
+    </div>
+
+    <form method="get" class="filtros">
+
+        <div class="campo-filtro">
+            <label for="data_inicio">Data início</label>
+            <input type="date" name="data_inicio" id="data_inicio" value="{{ data_inicio }}">
+        </div>
+
+        <div class="campo-filtro">
+            <label for="data_fim">Data fim</label>
+            <input type="date" name="data_fim" id="data_fim" value="{{ data_fim }}">
+        </div>
+
+        <div class="acoes-filtro">
+
+            <button type="submit">
+                Filtrar
+            </button>
+
+            <a class="botao-link botao-secundario"
+               href="{{ url_for('historico') }}">
+                Limpar filtros
+            </a>
+
+            <a class="botao-link"
+               href="{{ url_for('exportar_csv', data_inicio=data_inicio, data_fim=data_fim) }}">
+                Exportar CSV
+            </a>
+
+            <a class="botao-link"
+               href="{{ url_for('exportar_xlsx', data_inicio=data_inicio, data_fim=data_fim) }}">
+                Exportar XLSX
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<div class="card">
+
+    {% if paradas %}
+
+    <div class="tabela-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Início</th>
+                    <th>Fim</th>
+                    <th>Duração (min)</th>
+                    <th>Motivo</th>
+                    <th>Observação</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for parada in paradas %}
+
+                <tr>
+
+                    <td>{{ parada.id }}</td>
+
+                    <td>{{ parada.inicio }}</td>
+
+                    <td>{{ parada.fim or '' }}</td>
+
+                    <td>{{ parada.duracao_min }}</td>
+
+                    <td>{{ parada.motivo or '' }}</td>
+
+                    <td class="coluna-observacao">{{ parada.observacao or '' }}</td>
+
+                    <td>
+
+                        {% if parada.status == 'aberta' %}
+
+                        <span class="badge badge-aberta">
+                            Aberta
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge badge-fechada">
+                            Fechada
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="sem-registros">
+
+        <h3>Nenhum registro encontrado</h3>
+
+        <p>
+            Não existem paradas para o filtro informado.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

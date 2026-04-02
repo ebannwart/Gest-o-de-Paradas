@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Lançamento{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Status da linha</h2>
+
+    <div class="status-box {{ status.status }}">
+        <strong>{{ status.linha_nome }}</strong><br>
+        Status atual:
+        {% if status.status == 'parada' %}
+            <span>PARADA</span>
+        {% else %}
+            <span>RODANDO</span>
+        {% endif %}
+        <br>
+        Última atualização: {{ status.ultima_atualizacao }}
+    </div>
+</div>
+
+{% if parada_aberta %}
+<div class="card">
+    <h2>Parada em aberto</h2>
+    <p><strong>ID:</strong> {{ parada_aberta.id }}</p>
+    <p><strong>Início:</strong> {{ parada_aberta.inicio }}</p>
+    <p><strong>Status:</strong> {{ parada_aberta.status }}</p>
+
+    <form method="post">
+        <input type="hidden" name="parada_id" value="{{ parada_aberta.id }}">
+
+        <label for="motivo">Motivo</label>
+        <select name="motivo" id="motivo" required>
+            <option value="">Selecione</option>
+            {% for motivo in motivos %}
+                <option value="{{ motivo }}" {% if parada_aberta.motivo == motivo %}selected{% endif %}>
+                    {{ motivo }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="observacao">Observação</label>
+        <textarea name="observacao" id="observacao" rows="4">{{ parada_aberta.observacao or '' }}</textarea>
+
+        <button type="submit">Salvar lançamento</button>
+    </form>
+</div>
+{% else %}
+<div class="card">
+    <h2>Nenhuma parada em aberto</h2>
+    <p>A linha está rodando ou ainda não houve abertura automática de parada.</p>
+</div>
+{% endif %}
+
+<script>
+    const statusInicial = "{{ status.status }}";
+    const paradaInicialId = {% if parada_aberta %}{{ parada_aberta.id }}{% else %}null{% endif %};
+
+    async function verificarMudancaStatus() {
+        try {
+            const resposta = await fetch("{{ url_for('api_status') }}", {
+                cache: "no-store"
+            });
+
+            if (!resposta.ok) {
+                return;
+            }
+
+            const dados = await resposta.json();
+
+            const statusAtual = dados?.status?.status ?? null;
+            const paradaAtualId = dados?.parada_aberta?.id ?? null;
+
+            const houveMudancaStatus = statusAtual !== statusInicial;
+            const houveMudancaParada = paradaAtualId !== paradaInicialId;
+
+            if (houveMudancaStatus || houveMudancaParada) {
+                window.location.reload();
+            }
+        } catch (erro) {
+            console.error("Erro ao consultar status:", erro);
+        }
+    }
+
+    setInterval(verificarMudancaStatus, {{ tempo_refresh_ms }});
+</script>
+{% endblock %}

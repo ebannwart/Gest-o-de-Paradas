@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Edição{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Edição de Paradas</h2>
+
+    <form method="get" class="filtros">
+        <div>
+            <label for="data_inicio">Data início</label>
+            <input type="date" name="data_inicio" id="data_inicio" value="{{ data_inicio }}">
+        </div>
+        <div>
+            <label for="data_fim">Data fim</label>
+            <input type="date" name="data_fim" id="data_fim" value="{{ data_fim }}">
+        </div>
+        <div class="acoes">
+            <button type="submit">Filtrar</button>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Início</th>
+                <th>Fim</th>
+                <th>Motivo</th>
+                <th>Status</th>
+                <th>Ação</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for parada in paradas %}
+            <tr>
+                <td>{{ parada.id }}</td>
+                <td>{{ parada.inicio }}</td>
+                <td>{{ parada.fim or '' }}</td>
+                <td>{{ parada.motivo or '' }}</td>
+                <td>{{ parada.status }}</td>
+                <td>
+                    <a class="botao-link" href="{{ url_for('editar_parada', parada_id=parada.id) }}">Editar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

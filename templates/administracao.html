@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Administração{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Administração</h2>
+    <p class="subtexto">Gerencie título do sistema, motivos de parada, ciclos do monitor e exclusão do histórico.</p>
+
+    {% if mensagem %}
+        <div class="mensagem mensagem-sucesso">{{ mensagem }}</div>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>Configurações do Sistema</h3>
+
+    <form method="post">
+        <input type="hidden" name="acao" value="salvar_configuracoes">
+
+        <label for="app_titulo">Título do aplicativo</label>
+        <input type="text" name="app_titulo" id="app_titulo" value="{{ app_titulo_atual }}" required>
+
+        <label for="ciclo_limite_sem_b">Ciclo limite sem B</label>
+        <input type="number" name="ciclo_limite_sem_b" id="ciclo_limite_sem_b" value="{{ ciclo_limite_sem_b }}" min="1" required>
+
+        <label for="ciclo_limite_com_b">Ciclo limite com B</label>
+        <input type="number" name="ciclo_limite_com_b" id="ciclo_limite_com_b" value="{{ ciclo_limite_com_b }}" min="1" required>
+
+        <label for="motivos_parada">Motivos das paradas (um por linha)</label>
+        <textarea name="motivos_parada" id="motivos_parada" rows="12" required>{{ motivos_texto }}</textarea>
+
+        <button type="submit">Salvar configurações</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Apagar histórico</h3>
+    <p class="subtexto">Remova registros do histórico com base na data de início da parada.</p>
+
+    <form method="post" onsubmit="return confirm('Confirma a exclusão do histórico no período informado?');">
+        <input type="hidden" name="acao" value="apagar_historico">
+
+        <div class="filtros">
+            <div class="campo-filtro">
+                <label for="data_inicio_exclusao">Data início</label>
+                <input type="date" name="data_inicio_exclusao" id="data_inicio_exclusao">
+            </div>
+
+            <div class="campo-filtro">
+                <label for="data_fim_exclusao">Data fim</label>
+                <input type="date" name="data_fim_exclusao" id="data_fim_exclusao">
+            </div>
+        </div>
+
+        <button type="submit" class="botao-perigo">Apagar histórico</button>
+    </form>
+</div>
+{% endblock %}

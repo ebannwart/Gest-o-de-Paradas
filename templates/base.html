@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ app_titulo }}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="topo">
+        <h1>{{ app_titulo }}</h1>
+        <nav class="menu">
+            <a href="{{ url_for('lancamento') }}">Lançamento</a>
+            <a href="{{ url_for('historico') }}">Histórico</a>
+            <a href="{{ url_for('editar') }}">Edição</a>
+            <a href="{{ url_for('administracao') }}">Administração</a>
+
+            {% if admin_logado %}
+                <a href="{{ url_for('administracao_logout') }}">Sair Admin</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
